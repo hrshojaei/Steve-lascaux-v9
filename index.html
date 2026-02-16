@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Steve Lascaux — Friseur & Kosmetik Bonn</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FAF6F1;--white:#FFF;--dark:#2A2421;--dark2:#5C534B;--terra:#C4745C;--terra-light:rgba(196,116,92,.08);--clay:#E8D5C4;--sand:#F0E8DE;--serif:'Lora',Georgia,serif;--sans:'Sora',sans-serif;--max:1200px;--r:20px}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);font-size:16px;line-height:1.7;color:var(--dark);background:var(--bg);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}img{max-width:100%;height:auto;display:block}
+
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:20px 40px;display:flex;align-items:center;justify-content:space-between;transition:all .4s}
+.nav.s{background:rgba(250,246,241,.95);backdrop-filter:blur(16px);padding:14px 40px;box-shadow:0 1px 0 rgba(0,0,0,.04)}
+.nav__logo img{height:34px;width:auto;filter:brightness(0) invert(1);transition:filter .3s}
+.nav.s .nav__logo img{filter:none}
+.nav__links{display:flex;gap:28px}
+.nav__links a{font-size:12px;font-weight:400;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.6);transition:color .3s}
+.nav.s .nav__links a{color:var(--dark2)}
+.nav__links a:hover{color:#fff}
+.nav.s .nav__links a:hover{color:var(--terra)}
+.nav__cta{font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;padding:11px 24px;border-radius:100px;background:#fff;color:var(--dark);transition:all .3s}
+.nav.s .nav__cta{background:var(--terra);color:#fff}
+.nav__cta:hover{background:var(--terra);color:#fff}
+.nav__tog{display:none;background:none;border:none;cursor:pointer}
+.nav__tog span{display:block;width:22px;height:1.5px;background:#fff;margin:5px 0;transition:all .3s}
+.nav.s .nav__tog span{background:var(--dark)}
+
+/* HERO - overlapping card on image */
+.hero{position:relative;height:100vh;min-height:700px;overflow:hidden}
+.hero__slides{position:absolute;inset:0}
+.hero__slide{position:absolute;inset:0;opacity:0;transition:opacity 2s}
+.hero__slide--active{opacity:1}
+.hero__slide img{width:100%;height:100%;object-fit:cover}
+.hero__overlay{position:absolute;inset:0;z-index:1;background:linear-gradient(135deg,rgba(42,36,33,.7) 0%,rgba(42,36,33,.2) 50%,rgba(42,36,33,.5) 100%)}
+.hero__card{position:absolute;z-index:2;bottom:60px;left:48px;background:rgba(250,246,241,.95);backdrop-filter:blur(20px);padding:48px;max-width:520px;border-radius:var(--r);animation:slideUp .8s ease .3s both}
+@keyframes slideUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+.hero__card .tag{font-size:10px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--terra);margin-bottom:16px}
+.hero__card h1{font-family:var(--serif);font-size:clamp(36px,5vw,52px);font-weight:400;line-height:1.1;color:var(--dark);margin-bottom:16px}
+.hero__card h1 i{font-style:italic}
+.hero__card p{font-size:14px;color:var(--dark2);line-height:1.8;margin-bottom:28px}
+.hero__card a{display:inline-block;font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;background:var(--terra);color:#fff;padding:14px 32px;border-radius:100px;transition:all .3s}
+.hero__card a:hover{background:var(--dark)}
+
+.sec{padding:120px 40px}
+.sec--w{background:var(--white)}
+.sec--t{background:var(--terra);color:#fff}
+.sec--sand{background:var(--sand)}
+.sec__in{max-width:var(--max);margin:0 auto}
+.sec__tag{font-size:10px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--terra);margin-bottom:14px}
+.sec--t .sec__tag{color:rgba(255,255,255,.5)}
+.sec__h{font-family:var(--serif);font-size:clamp(32px,4.5vw,52px);font-weight:400;line-height:1.15;margin-bottom:20px}
+.sec__h i{font-style:italic}
+.sec__tx{font-size:15px;color:var(--dark2);line-height:2;max-width:640px}
+
+/* SERVICES as cards with terra accent stripe */
+.svcs{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:56px}
+.sv{padding:36px;background:var(--white);border-radius:var(--r);border-left:4px solid var(--clay);transition:all .4s}
+.sv:hover{border-left-color:var(--terra);box-shadow:0 12px 40px rgba(196,116,92,.08);transform:translateY(-2px)}
+.sv__n{font-family:var(--serif);font-size:40px;font-weight:400;color:var(--clay);line-height:1;margin-bottom:12px}
+.sv h3{font-family:var(--serif);font-size:22px;font-weight:500;margin-bottom:14px}
+.sv p{font-size:13px;color:var(--dark2);line-height:1.7;margin-bottom:3px}
+.sv__lk{display:inline-block;margin-top:16px;font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--terra)}
+
+.team{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:56px}
+.tc{border-radius:var(--r);overflow:hidden;background:var(--white)}
+.tc img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center center;transition:transform .6s}
+.tc:hover img{transform:scale(1.03)}
+.tc__info{padding:24px 28px}
+.tc__info h3{font-family:var(--serif);font-size:26px;font-weight:500;margin-bottom:4px}
+.tc__info span{font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--terra)}
+.tc__info p{font-size:13px;color:var(--dark2);margin-top:4px}
+
+.prods{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;margin-top:56px}
+.prod{text-align:center}
+.prod__img{aspect-ratio:1;background:var(--sand);border-radius:var(--r);display:flex;align-items:center;justify-content:center;padding:24px;margin-bottom:12px;transition:all .4s}
+.prod:hover .prod__img{transform:translateY(-4px);box-shadow:0 16px 40px rgba(196,116,92,.1)}
+.prod__img img{max-height:80%;max-width:80%;object-fit:contain}
+.prod h4{font-family:var(--serif);font-size:17px;font-weight:500}
+.prod p{font-size:12px;color:var(--dark2);opacity:.5}
+
+.bk{text-align:center}
+.bk__fr{max-width:900px;margin:48px auto 0;background:var(--white);padding:24px;border-radius:var(--r)}
+.bk__fr iframe{width:100%;min-height:650px;border:none;border-radius:12px}
+
+.kon{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:56px}
+.kon__i{margin-bottom:24px}
+.kon__i h4{font-size:10px;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:var(--terra);margin-bottom:6px}
+.kon__i p{font-size:15px;color:var(--dark2);line-height:1.8}
+.kon__i a:hover{color:var(--terra)}
+.kon__map{border-radius:var(--r);height:100%;min-height:340px;overflow:hidden}
+.kon__map iframe{width:100%;height:100%;border:none}
+
+.ft{background:var(--dark);color:rgba(255,255,255,.35);padding:56px 40px 28px;border-radius:var(--r) var(--r) 0 0}
+.ft__in{max-width:var(--max);margin:0 auto;display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap}
+.ft__c h5{font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--terra);margin-bottom:10px}
+.ft__c p{font-size:13px;line-height:1.8}
+.ft__c a:hover{color:var(--terra)}
+.ft__b{max-width:var(--max);margin:36px auto 0;padding-top:16px;border-top:1px solid rgba(255,255,255,.06);font-size:11px;display:flex;justify-content:space-between}
+.ft__b a{color:rgba(255,255,255,.25);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.ft__b a:hover{color:var(--terra)}
+
+@media(max-width:900px){
+.nav{padding:14px 24px}.nav.s{padding:12px 24px}
+.nav__links{display:none;position:fixed;top:56px;left:0;right:0;background:var(--bg);flex-direction:column;padding:24px;gap:16px}
+.nav__links.active{display:flex}.nav__links a{color:var(--dark)!important}
+.nav__tog{display:block}
+.sec{padding:72px 24px}
+.hero__card{left:16px;right:16px;bottom:24px;padding:32px}
+.svcs,.team,.kon{grid-template-columns:1fr}
+.prods{grid-template-columns:repeat(2,1fr)}
+.ft__in{flex-direction:column}.ft__b{flex-direction:column;gap:8px}
+}
+</style>
+</head>
+<body>
+<nav class="nav" id="nav">
+<a href="#" class="nav__logo"><img src="https://www.stevelascaux.com/wp-content/uploads/2017/03/Steve_Lascaux_logo_bonn-1.png" alt="Steve Lascaux"/></a>
+<button class="nav__tog" id="nt" aria-label="Menu"><span></span><span></span><span></span></button>
+<div class="nav__links" id="nl">
+<a href="#services">Services</a><a href="#ueber">Über uns</a><a href="#team">Team</a><a href="luisa-kosmetik.html">Kosmetik</a><a href="#produkte">Produkte</a><a href="#kontakt">Kontakt</a>
+</div>
+<a href="https://www.planity.com/de-DE/steve-lascaux-friseure-kosmetik-53111-bn" target="_blank" class="nav__cta">Termin buchen</a>
+</nav>
+
+<section class="hero" id="home">
+<div class="hero__slides"><div class="hero__slide hero__slide--active"><img src="hero.jpg" alt="Salon"/></div><div class="hero__slide"><img src="salon2.jpg" alt="Salon"/></div><div class="hero__slide"><img src="salon3.jpg" alt="Salon"/></div></div>
+<div class="hero__overlay"></div>
+<div class="hero__card">
+<div class="tag">Friseure & Kosmetik seit 2006</div>
+<h1>Steve <i>Lascaux</i></h1>
+<p>Ihr Salon am Bonner Markt. Natürliche Schönheit, meisterhaftes Handwerk, persönliche Beratung.</p>
+<a href="https://www.planity.com/de-DE/steve-lascaux-friseure-kosmetik-53111-bn" target="_blank">Termin buchen</a>
+</div>
+</section>
+
+<section class="sec" id="services"><div class="sec__in">
+<div class="sec__tag">Services</div><h2 class="sec__h">Unsere <i>Expertise</i></h2>
+<div class="svcs">
+<div class="sv"><div class="sv__n">01</div><h3>Schnitt & Styling</h3><p>Präzisionsschnitte für Damen und Herren</p><p>Hochsteckfrisuren und Event-Styling</p><p>Bart-Trimmen und Konturenschnitt</p><a href="https://www.planity.com/de-DE/steve-lascaux-friseure-kosmetik-53111-bn" target="_blank" class="sv__lk">Buchen</a></div>
+<div class="sv"><div class="sv__n">02</div><h3>Farbe & Balayage</h3><p>Coloration und Strähnentechniken</p><p>Balayage und Ombré</p><p>Farbkorrektur und Glossing</p><a href="https://www.planity.com/de-DE/steve-lascaux-friseure-kosmetik-53111-bn" target="_blank" class="sv__lk">Buchen</a></div>
+<div class="sv"><div class="sv__n">03</div><h3>Treatments & Pflege</h3><p>Haarkuren mit Kevin Murphy</p><p>Kopfhaut-Treatments</p><p>Repair und Aufbaubehandlungen</p><a href="https://www.planity.com/de-DE/steve-lascaux-friseure-kosmetik-53111-bn" target="_blank" class="sv__lk">Buchen</a></div>
+<div class="sv"><div class="sv__n">04</div><h3>Naturkosmetik</h3><p>Gesichtsbehandlungen TEAM DR JOSEPH</p><p>Anti-Aging und Ultraschall-Lifting</p><p>Professionelles Make-up</p><a href="luisa-kosmetik.html" class="sv__lk">Mehr erfahren</a></div>
+</div>
+</div></section>
+
+<section class="sec sec--w" id="ueber"><div class="sec__in">
+<div class="sec__tag">Über uns</div><h2 class="sec__h">Willkommen bei <i>Steve Lascaux</i></h2>
+<p class="sec__tx">Wir, Luisa und Steve, Jahrgang 1980 und 1979, haben unsere Ausbildung als Kosmetikerin und Friseur in den Jahren 1995-1998 in Bonn gemacht. Mit dem Ziel, die handwerkliche Technik zu verfeinern, um eines Tages das eigene Geschäft zu eröffnen, besuchten wir zahlreiche Seminare, nicht nur national in Deutschland sondern auch international in Großbritannien, Holland, Belgien, Luxemburg und auf Mallorca.<br><br>Im Jahre 2006 war es soweit, wir wagten unser Geschäft zu eröffnen und feierten mit unseren langjährigen Mitarbeitern das Jubiläum. 2014 kam unsere gemeinsame Tochter Charlie zur Welt. Ihre Geburt bestätigte uns darin, einen gesunden Lebensstil zu pflegen, der sich auch in der Auswahl unserer Firmenprodukte widerspiegelt und den wir gerne an unsere Kunden weitergeben.</p>
+</div></section>
+
+<section class="sec" id="team"><div class="sec__in">
+<div class="sec__tag">Das Team</div><h2 class="sec__h">Zwei Menschen, <i>eine Leidenschaft</i></h2>
+<div class="team">
+<div class="tc"><img src="https://www.stevelascaux.com/wp-content/uploads/2019/05/steve_small.jpg" alt="Steve"/><div class="tc__info"><h3>Steve</h3><span>Master Stylist</span><p>seit 2006 selbstständig</p></div></div>
+<div class="tc"><img src="https://www.stevelascaux.com/wp-content/uploads/2019/05/luisa_3_small.jpg" alt="Luisa"/><div class="tc__info"><h3>Luisa</h3><span>Kosmetikerin und Make-up Artist</span><p>seit 2006 selbstständig</p></div></div>
+</div>
+</div></section>
+
+<section class="sec sec--w" id="produkte"><div class="sec__in">
+<div class="sec__tag">Unsere Empfehlung</div><h2 class="sec__h">Kevin <i>Murphy</i></h2>
+<p class="sec__tx">Natürliche Inhaltsstoffe, höchste Leistung und Nachhaltigkeit verbinden.</p>
+<div class="prods">
+<div class="prod"><div class="prod__img"><img src="blow-dry.png" alt="Blow.Dry Wash"/></div><h4>Blow.Dry Wash</h4><p>Pflegendes Shampoo</p></div>
+<div class="prod"><div class="prod__img"><img src="killer-curls.png" alt="Killer.Curls"/></div><h4>Killer.Curls Wash</h4><p>Hafermilch-Shampoo</p></div>
+<div class="prod"><div class="prod__img"><img src="hydrate-me.png" alt="Hydrate-Me"/></div><h4>Hydrate-Me.Rinse</h4><p>Feuchtigkeitsspender</p></div>
+<div class="prod"><div class="prod__img"><img src="rough-rider.png" alt="Rough.Rider"/></div><h4>Rough.Rider</h4><p>Styling-Paste</p></div>
+<div class="prod"><div class="prod__img"><img src="https://www.stevelascaux.com/wp-content/uploads/2017/03/MOTION-LOTION_Art-Nr-77026_2.jpg" alt="Motion.Lotion"/></div><h4>Motion.Lotion</h4><p>Curl Enhancing Lotion</p></div>
+</div>
+</div></section>
+
+<section class="sec" id="galerie"><div class="sec__in">
+<div class="sec__tag">@stevelascaux_friseure</div><h2 class="sec__h" style="margin-bottom:40px">Einblicke in <i>unseren Salon</i></h2>
+<script src="https://elfsightcdn.com/platform.js" async></script>
+<div class="elfsight-app-bb5e5b1f-79f9-4b5c-9dcf-1a093e3116a8" data-elfsight-app-lazy></div>
+</div></section>
+
+<section class="sec sec--t" id="buchen"><div class="sec__in bk">
+<div class="sec__tag">Online buchen</div><h2 class="sec__h">Ihr <i>Wunschtermin</i></h2>
+<p style="font-size:14px;opacity:.7;max-width:400px;margin:0 auto;line-height:1.8">Schnell, einfach und unverbindlich.</p>
+<div class="bk__fr"><iframe src="https://www.planity.com/de-DE/steve-lascaux-friseure-kosmetik-53111-bn" title="Buchen" loading="lazy"></iframe></div>
+</div></section>
+
+<section class="sec" id="kontakt"><div class="sec__in">
+<div class="sec__tag">Kontakt</div><h2 class="sec__h"><i>Besuchen Sie uns</i></h2>
+<div class="kon">
+<div>
+<div class="kon__i"><h4>Adresse</h4><p>Markt 36<br>53111 Bonn</p></div>
+<div class="kon__i"><h4>Telefon</h4><p><a href="tel:+492286089676">+49 228 608 9676</a></p></div>
+<div class="kon__i"><h4>Email</h4><p><a href="mailto:info@stevelascaux.com">info@stevelascaux.com</a></p></div>
+<div class="kon__i"><h4>Öffnungszeiten</h4><p>Di – Fr: 10:00 – 19:00<br>Sa: 10:00 – 16:00<br>So & Mo: Geschlossen</p></div>
+</div>
+<div class="kon__map"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2525.3!2d7.0991!3d50.7339!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47bee19f7ccbda49%3A0x86d349e01b3a2c25!2sMarkt%2036%2C%2053111%20Bonn!5e0!3m2!1sde!2sde!4v1" title="Standort" loading="lazy"></iframe></div>
+</div>
+</div></section>
+
+<footer class="ft"><div class="ft__in">
+<div class="ft__c"><img src="https://www.stevelascaux.com/wp-content/uploads/2017/03/Steve_Lascaux_logo_bonn-1.png" alt="Steve Lascaux" style="height:30px;width:auto;filter:brightness(0) invert(1);opacity:.4;margin-bottom:8px"/><p>Seit 2006 Ihr Experte für Haar und Schönheit in Bonn.</p></div>
+<div class="ft__c"><h5>Kontakt</h5><p>Markt 36, 53111 Bonn</p><p><a href="tel:+492286089676">+49 228 608 9676</a></p></div>
+<div class="ft__c"><h5>Öffnungszeiten</h5><p>Di – Fr: 10:00 – 19:00</p><p>Sa: 10:00 – 16:00</p></div>
+</div>
+<div class="ft__b"><p>&copy; 2026 Steve Lascaux</p><a href="https://instagram.com/stevelascaux_friseure" target="_blank">Instagram</a></div>
+</footer>
+
+<script>
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('s',window.scrollY>60));
+document.getElementById('nt').addEventListener('click',()=>document.getElementById('nl').classList.toggle('active'));
+document.querySelectorAll('.nav__links a').forEach(a=>a.addEventListener('click',()=>document.getElementById('nl').classList.remove('active')));
+const sl=document.querySelectorAll('.hero__slide');let c=0;
+setInterval(()=>{sl[c].classList.remove('hero__slide--active');c=(c+1)%sl.length;sl[c].classList.add('hero__slide--active')},5000);
+</script>
+</body>
+</html>

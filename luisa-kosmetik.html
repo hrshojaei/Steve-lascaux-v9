@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luisa Lascaux Naturkosmetik — Steve Lascaux Bonn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#F5F0EB;--warm:#EDE6DD;--dark:#1C1917;--dark2:#44403C;--stone:#A8A29E;--gold:#C4956A;--gold-light:rgba(196,149,106,.1);--white:#FFF;--serif:'Playfair Display',Georgia,serif;--sans:'DM Sans',-apple-system,sans-serif;--max:1200px}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);font-size:16px;line-height:1.7;color:var(--dark);background:var(--cream);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}img{max-width:100%;height:auto;display:block}
+
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:14px 40px;display:flex;align-items:center;justify-content:space-between;background:rgba(245,240,235,.95);backdrop-filter:blur(20px);box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.nav__logo img{height:36px;width:auto}
+.nav__links{display:flex;gap:32px}
+.nav__links a{font-size:13px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--stone);transition:color .3s}
+.nav__links a:hover{color:var(--dark)}
+.nav__book{font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--dark);padding:12px 28px;transition:all .3s}
+.nav__book:hover{background:var(--gold)}
+.nav__toggle{display:none;background:none;border:none;cursor:pointer}
+.nav__toggle span{display:block;width:24px;height:1px;background:var(--dark);margin:6px 0}
+
+.hero{position:relative;height:70vh;min-height:500px;display:flex;align-items:flex-end;overflow:hidden}
+.hero__img{position:absolute;inset:0}
+.hero__img img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.hero__img::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(28,25,23,.6) 0%,rgba(28,25,23,.05) 60%)}
+.hero__content{position:relative;z-index:2;padding:0 40px 60px;width:100%;max-width:var(--max);margin:0 auto}
+.hero__content h1{font-family:var(--serif);font-size:clamp(36px,5vw,56px);font-weight:400;color:#fff;line-height:1.1}
+.hero__content h1 i{font-style:italic}
+.hero__content p{font-size:15px;color:rgba(255,255,255,.6);margin-top:12px}
+
+.sec{padding:100px 40px}
+.sec--w{background:var(--white)}
+.sec__in{max-width:var(--max);margin:0 auto}
+.sec__ov{font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+.sec__t{font-family:var(--serif);font-size:clamp(28px,4vw,44px);font-weight:400;line-height:1.2;margin-bottom:20px}
+.sec__t i{font-style:italic}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;margin-bottom:60px}
+.split img{width:100%;border-radius:4px}
+.intro p{font-size:15px;color:var(--dark2);line-height:1.9;margin-bottom:16px}
+
+.method{background:var(--gold-light);border:1px solid rgba(196,149,106,.15);padding:40px;margin-bottom:60px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.method img{width:100%;border-radius:4px}
+.method__text h3{font-family:var(--serif);font-size:28px;font-weight:500;margin-bottom:12px}
+.method__text p{font-size:14px;color:var(--dark2);line-height:1.9}
+
+.treatments{display:flex;flex-direction:column;gap:24px}
+.tr{display:grid;grid-template-columns:200px 1fr;gap:28px;background:var(--white);border:1px solid rgba(0,0,0,.06);overflow:hidden;transition:all .3s}
+.tr:hover{box-shadow:0 8px 32px rgba(0,0,0,.06)}
+.tr__img{overflow:hidden}
+.tr__img img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.tr:hover .tr__img img{transform:scale(1.05)}
+.tr__body{padding:28px 28px 28px 0}
+.tr__top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;gap:16px;flex-wrap:wrap}
+.tr h3{font-family:var(--serif);font-size:22px;font-weight:500}
+.tr__meta{display:flex;gap:16px;align-items:center;flex-shrink:0}
+.tr__time{font-size:13px;color:var(--stone)}
+.tr__price{font-family:var(--serif);font-size:22px;font-weight:600;color:var(--gold)}
+.tr__sub{font-size:13px;color:var(--gold);font-style:italic;margin-bottom:10px}
+.tr p{font-size:14px;color:var(--dark2);line-height:1.8}
+
+.cta-center{text-align:center;margin-top:48px}
+.btn{display:inline-block;font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--dark);padding:16px 40px;transition:all .3s}
+.btn:hover{background:var(--gold)}
+
+.ft{background:var(--dark);color:rgba(255,255,255,.4);padding:60px 40px 32px}
+.ft__in{max-width:var(--max);margin:0 auto;display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap}
+.ft__c h5{font-size:10px;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.ft__c p{font-size:13px;line-height:1.8}
+.ft__c a:hover{color:var(--gold)}
+.ft__b{max-width:var(--max);margin:40px auto 0;padding-top:20px;border-top:1px solid rgba(255,255,255,.06);font-size:11px;display:flex;justify-content:space-between}
+
+@media(max-width:900px){
+.nav{padding:12px 24px}
+.nav__links{display:none;position:fixed;top:60px;left:0;right:0;background:var(--cream);flex-direction:column;padding:32px 24px;gap:20px}
+.nav__links.active{display:flex}
+.nav__toggle{display:block}
+.sec{padding:72px 24px}
+.hero__content{padding:0 24px 48px}
+.split,.method{grid-template-columns:1fr}
+.tr{grid-template-columns:1fr}
+.tr__body{padding:24px}
+.ft__in{flex-direction:column}
+.ft__b{flex-direction:column;gap:12px}
+}
+</style>
+</head>
+<body>
+<nav class="nav">
+<a href="index.html" class="nav__logo"><img src="https://www.stevelascaux.com/wp-content/uploads/2017/03/Steve_Lascaux_logo_bonn-1.png" alt="Steve Lascaux"/></a>
+<button class="nav__toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+<div class="nav__links" id="navLinks">
+<a href="index.html">Home</a>
+<a href="index.html#services">Services</a>
+<a href="index.html#team">Team</a>
+<a href="luisa-kosmetik.html">Kosmetik</a>
+<a href="index.html#produkte">Produkte</a>
+<a href="index.html#kontakt">Kontakt</a>
+</div>
+<a href="https://www.planity.com/de-DE/steve-lascaux-friseure-kosmetik-53111-bn" target="_blank" rel="noopener" class="nav__book">Termin buchen</a>
+</nav>
+
+<section class="hero">
+<div class="hero__img"><img src="luisa-raum.jpg" alt="Luisa Lascaux Kosmetikraum"/></div>
+<div class="hero__content">
+<h1>Luisa Lascaux <i>Naturkosmetik</i></h1>
+<p>Ganzheitliche Hautpflege mit der Methode TEAM DR JOSEPH</p>
+</div>
+</section>
+
+<section class="sec">
+<div class="sec__in">
+<div class="split">
+<div class="intro">
+<p>Gönnen Sie sich eine Auszeit in unserem Friseursalon und besuchen mich, Luisa Lascaux, in meinem Kosmetikraum bei entspannender Atmosphäre. Mir ist es wichtig, Ihre Haut und Bedürfnisse zu erkennen, um zu wissen, was ich Ihnen Gutes tun kann.</p>
+<p>Effektive Behandlungsmethoden und Massagetechniken, die ich jahrelang perfektioniert habe, lösen Verspannungen und transportieren hochwertige Wirkstoffe in die Haut. Ich biete mit den Produkten von TEAM DR JOSEPH Südtirol, ein Kosmetikpflegesystem an, das individuell auf Ihren Hauttyp und persönlichen Wünschen angepasst wird.</p>
+<p>Auch Hände und Füße kommen bei mir nicht zu kurz, durch technisches Know-how erfülle ich Ihre Wünsche. Kommen Sie vorbei — Ich freue mich auf Sie!</p>
+</div>
+<div><img src="luisa-nah.jpg" alt="Luisa Lascaux"/></div>
+</div>
+
+<div class="method">
+<div class="method__text">
+<h3>Die Methode TEAM DR JOSEPH</h3>
+<p>100% Natur und Wirkung in jeder Dose. Basierend auf Ihren Hautbedürfnissen und wissenschaftlichen Erkenntnissen setzt die manuelle Behandlungsmethode TEAM DR JOSEPH in der Tiefe des Gewebes an. Den natürlichen Funktionsgesetzen folgend wird der Hautstoffwechsel in Balance gebracht: Beruhigung des Nervensystems, Entspannung der Mimik, Harmonie des Fließgleichgewichts, Normalisierung der Mikrozirkulation.</p>
+</div>
+<div><img src="treat-drjoseph.jpg" alt="TEAM DR JOSEPH"/></div>
+</div>
+
+<div class="sec__ov">Behandlungen</div>
+<h2 class="sec__t">Unsere <i>Treatments</i></h2>
+
+<div class="treatments">
+<div class="tr">
+<div class="tr__img"><img src="treat-skin.jpg" alt="Gesichtsbehandlung"/></div>
+<div class="tr__body">
+<div class="tr__top"><div><h3>Intensiv reinigende Gesichtsbehandlung</h3><div class="tr__sub">Intense Purifying Face Treatment</div></div><div class="tr__meta"><span class="tr__time">60 Min.</span><span class="tr__price">60 EUR</span></div></div>
+<p>Hauttypspezifische Tiefenreinigung nach Methode TEAM DR JOSEPH. Startend mit feuchtwarmen Kräuter-Dampfkompressen, einer sanft lymphstimulierenden Massage, Peeling, Ausreinigen mit Schröpfgläsern und Tiefenreinigung. Danach folgt eine tonifizierende Gesichtspackung, Peel Off Maske und die hautspezifischen Tagespflege.</p>
+</div>
+</div>
+
+<div class="tr">
+<div class="tr__img"><img src="treat-bio.jpg" alt="Schönheitspflege"/></div>
+<div class="tr__body">
+<div class="tr__top"><div><h3>Tiefenwirksame Schönheitspflege</h3><div class="tr__sub">Cellular Recreation Face Treatment</div></div><div class="tr__meta"><span class="tr__time">90 Min.</span><span class="tr__price">88 EUR</span></div></div>
+<p>Eine wunderbar natürliche Wirkstoffpflege speziell abgestimmt auf Ihre Hautbedürfnisse mit Sofort-Effekt und einem tief entspannenden Verwöhnprogramm nach der Methode TEAM DR JOSEPH. Hautdiagnostik, Augenbrauen fassonieren, lymphstimulierende Massage, Kräuter-Dampfkompressen, Peeling, Tiefenreinigung mit Schröpfgläsern, Spezial-Serum, modulierte Gesichtsmassage, Intensivmaske und eine abschließende individuelle Tagespflege.</p>
+</div>
+</div>
+
+<div class="tr">
+<div class="tr__img"><img src="treat-ultraschall.jpg" alt="Ultraschall Lifting"/></div>
+<div class="tr__body">
+<div class="tr__top"><div><h3>Supreme Ultraschall Lifting Kur</h3><div class="tr__sub">Supreme Ultrasound Lifting Treatment</div></div><div class="tr__meta"><span class="tr__time">120 Min.</span><span class="tr__price">112 EUR</span></div></div>
+<p>Das Meisterstück für anspruchsvolle Haut. Unsere umfassendste Behandlung kombiniert die Methode TEAM DR JOSEPH mit modernster Ultraschalltechnologie für maximale Wirkstoffaufnahme. Intensive Tiefenreinigung, Ultraschall-Lifting, spezielle Anti-Aging Seren, modulierte Gesichts-, Hals- und Dekolletémassage sowie eine luxuriöse Abschlusspflege.</p>
+</div>
+</div>
+
+<div class="tr">
+<div class="tr__img"><img src="treat-men.jpg" alt="Express Power Lifting Men"/></div>
+<div class="tr__body">
+<div class="tr__top"><div><h3>Express Power Lifting Men</h3><div class="tr__sub">Herren Gesichtsbehandlung</div></div><div class="tr__meta"><span class="tr__time">60 Min.</span><span class="tr__price">78 EUR</span></div></div>
+<p>Speziell für Männerhaut entwickelte Behandlung. Intensive Reinigung, revitalisierendes Peeling, straffende Massage und hochwirksame Pflegeprodukte für ein frisches, gepflegtes Erscheinungsbild. Ideal als regelmäßige Pflegeroutine oder als Geschenk.</p>
+</div>
+</div>
+
+<div class="tr">
+<div class="tr__img"><img src="treat-teen.jpg" alt="Teenager Behandlung"/></div>
+<div class="tr__body">
+<div class="tr__top"><div><h3>Teenager Behandlung</h3><div class="tr__sub">Young Skin Care</div></div><div class="tr__meta"><span class="tr__time">45 Min.</span><span class="tr__price">40 EUR</span></div></div>
+<p>Altersgerechte Hautpflege für junge Haut. Sanfte Reinigung, leichtes Peeling, beruhigende Maske und individuelle Beratung zur täglichen Hautpflege. Besonders geeignet bei Unreinheiten und dem Wunsch nach einer professionellen Pflegeroutine.</p>
+</div>
+</div>
+</div>
+
+<div class="cta-center"><a href="https://www.planity.com/de-DE/steve-lascaux-friseure-kosmetik-53111-bn" target="_blank" rel="noopener" class="btn">Jetzt Termin buchen</a></div>
+</div>
+</section>
+
+<footer class="ft"><div class="ft__in">
+<div class="ft__c"><img src="https://www.stevelascaux.com/wp-content/uploads/2017/03/Steve_Lascaux_logo_bonn-1.png" alt="Steve Lascaux" style="height:32px;width:auto;filter:brightness(0) invert(1);opacity:.6;margin-bottom:8px"/><p>Seit 2006 Ihr Experte für<br>Haar und Schönheit in Bonn.</p></div>
+<div class="ft__c"><h5>Kontakt</h5><p>Markt 36, 53111 Bonn</p><p><a href="tel:+492286089676">+49 228 608 9676</a></p><p><a href="mailto:info@stevelascaux.com">info@stevelascaux.com</a></p></div>
+<div class="ft__c"><h5>Öffnungszeiten</h5><p>Di – Fr: 10:00 – 19:00</p><p>Sa: 10:00 – 16:00</p><p>So & Mo: Geschlossen</p></div>
+</div>
+<div class="ft__b"><p>&copy; 2026 Steve Lascaux</p><div><a href="https://instagram.com/stevelascaux_friseure" target="_blank" rel="noopener" style="color:rgba(255,255,255,.3);font-size:12px;letter-spacing:.1em;text-transform:uppercase;">Instagram</a></div></div>
+</footer>
+<script>
+const toggle=document.getElementById('navToggle'),links=document.getElementById('navLinks');
+toggle.addEventListener('click',()=>links.classList.toggle('active'));
+document.querySelectorAll('.nav__links a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('active')));
+</script>
+</body>
+</html>
